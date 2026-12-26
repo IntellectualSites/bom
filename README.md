@@ -1,51 +1,14 @@
 # Bill of materials for IntellectualSites plugins
 
-This repository implements a [Maven BOM](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Importing_Dependencies) which can be used in a plugin's build file to more easily manage dependencies on other common plugins.
+> [!WARNING]
+> This BOM is deprecated and no longer updated. Published versions remain available on Maven Central, so existing builds keep working, but the versions they provide are outdated.
 
-# Usage
+Depend on FastAsyncWorldEdit and PlotSquared directly instead. The documentation contains the Gradle and Maven snippets you need:
 
-## Import the BOM
+* [FastAsyncWorldEdit API usage](https://intellectualsites.gitbook.io/fastasyncworldedit/api/api-usage)
+* [PlotSquared API documentation](https://intellectualsites.gitbook.io/plotsquared/api/api-documentation)
 
-### Gradle
-```kt
-dependencies {
-    implementation(platform("com.intellectualsites.bom:bom-newest:<VERSION>"))
-}
-```
-You can find more information about shared and managed dependencies with Gradle [here](https://docs.gradle.org/current/userguide/platforms.html).
+## Migrating
 
-### Maven
-```xml
-<dependencyManagement>
-    <dependencies>
-        <dependency>
-            <groupId>com.intellectualsites.bom</groupId>
-            <artifactId>bom-newest</artifactId>
-            <version>VERSION</version>
-            <scope>import</scope>
-            <type>pom</type>
-        </dependency>
-    </dependencies>
-</dependencyManagement>
-```
-
-## Declaring dependencies
-
-Now you can declare dependencies without needing to specify a version:
-
-### Gradle
-```kt
-dependencies {
-    compileOnly("org.checkerframework:checker-qual")
-}
-```
-
-### Maven
-```xml
-<dependency>
-    <groupId>org.checkerframework</groupId>
-    <artifactId>checker-qual</artifactId>
-</dependency>
-```
-
-You can always override a version managed by the BOM if you wish.
+1. Remove `com.intellectualsites.bom:bom-newest` or `com.intellectualsites.bom:bom-1.16.x` from your build script.
+2. Add a version to every dependency that was declared without one. Besides our plugins, this can affect other dependencies the BOM managed, such as `paper-api`, bStats, ServerLib or PaperLib.
